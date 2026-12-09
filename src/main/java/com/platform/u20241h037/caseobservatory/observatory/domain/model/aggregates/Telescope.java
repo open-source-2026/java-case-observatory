@@ -1,5 +1,6 @@
 package com.platform.u20241h037.caseobservatory.observatory.domain.model.aggregates;
 
+import com.platform.u20241h037.caseobservatory.observatory.domain.model.commands.CreateTelescopeCommand;
 import com.platform.u20241h037.caseobservatory.observatory.domain.model.valueobjects.AvailabilityStatus;
 import com.platform.u20241h037.caseobservatory.shared.domain.model.aggregates.AbstractDomainAggregateRoot;
 import com.platform.u20241h037.caseobservatory.shared.domain.model.valuebjects.SkyConditions;
@@ -83,6 +84,15 @@ public class Telescope extends AbstractDomainAggregateRoot<Telescope> {
         } else {
             this.availabilityStatus = AvailabilityStatus.BLOCKED;
         }
+    }
+
+    public Telescope(CreateTelescopeCommand command){
+        this.telescopeCode = command.telescopeCode();
+        this.apertureNm = command.apertureNm();
+        this.skyConditions = command.skyConditions();
+        this.lastReservationId = command.lastReservationId();
+        this.activeCriticalReservationId = command.activeCriticalReservationId();
+        this.availabilityStatus = command.availabilityStatus();
     }
 
 }
