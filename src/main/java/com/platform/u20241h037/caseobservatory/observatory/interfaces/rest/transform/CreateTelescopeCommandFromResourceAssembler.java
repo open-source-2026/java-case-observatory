@@ -5,7 +5,7 @@ import com.platform.u20241h037.caseobservatory.observatory.interfaces.rest.resou
 
 public class CreateTelescopeCommandFromResourceAssembler {
 
-    public static CreateTelescopeCommand fromResource(CreateTelescopeResource resource) {
+    public static CreateTelescopeCommand toCommandFromResource(CreateTelescopeResource resource) {
         return new CreateTelescopeCommand(
                 resource.telescopeCode(),
                 resource.apertureNm(),
