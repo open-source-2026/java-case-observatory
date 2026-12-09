@@ -2,6 +2,7 @@ package com.platform.u20241h037.caseobservatory.observatory.infrastructure.persi
 
 import com.platform.u20241h037.caseobservatory.observatory.domain.model.valueobjects.AvailabilityStatus;
 import com.platform.u20241h037.caseobservatory.observatory.infrastructure.persistence.jpa.embeddables.SkyConditionsEmbeddable;
+import com.platform.u20241h037.caseobservatory.shared.infrastructure.persistence.jpa.entities.AuditableAbstractPersistenceEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,7 +16,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class TelescopePersistenceEntity {
+public class TelescopePersistenceEntity extends AuditableAbstractPersistenceEntity {
 
 
     @Column(nullable = false)
