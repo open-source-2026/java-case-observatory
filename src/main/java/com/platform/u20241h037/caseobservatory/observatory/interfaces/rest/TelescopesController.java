@@ -31,31 +31,32 @@ public class TelescopesController {
         this.telescopeQueryService = telescopeQueryService;
     }
 
+    // Improve in the final version to return the created telescope resource with its ID and other details, instead of just a success message.
 
     @PostMapping
     public ResponseEntity<?> createTelescope(@RequestBody CreateTelescopeResource resource) {
 
-//        var createTelescopeCommand = CreateTelescopeCommandFromResourceAssembler.toCommandFromResource(resource);
-//        var result = telescopeCommandService.handle(createTelescopeCommand)
-//                .flatMap(telescopeId ->
-//                        telescopeQueryService
-//                                .handle(new GetTelescopeByIdQuery(telescopeId))
-//                                .<Result<Telescope, ApplicationError>>map(Result::success)
-//                                .orElseGet(() ->
-//                                        Result.failure(ApplicationError.notFound(
-//                                                "Telescope",
-//                                                telescopeId.toString()
-//                                        ))
-//                                )
-//                );
-//
-//        return ResponseEntityAssembler.toResponseEntityFromResult(
-//                result,
-//                TelescopeResourceFromEntityAssembler::toResourceFromEntity,
-//                HttpStatus.CREATED
-//        );
+        var createTelescopeCommand = CreateTelescopeCommandFromResourceAssembler.toCommandFromResource(resource);
+        var result = telescopeCommandService.handle(createTelescopeCommand)
+                .flatMap(telescopeId ->
+                        telescopeQueryService
+                                .handle(new GetTelescopeByIdQuery(telescopeId))
+                                .<Result<Telescope, ApplicationError>>map(Result::success)
+                                .orElseGet(() ->
+                                        Result.failure(ApplicationError.notFound(
+                                                "Telescope",
+                                                telescopeId.toString()
+                                        ))
+                                )
+                );
 
-        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("This endpoint is not yet implemented.");
+        return ResponseEntityAssembler.toResponseEntityFromResult(
+                result,
+                TelescopeResourceFromEntityAssembler::toResourceFromEntity,
+                HttpStatus.CREATED
+        );
+
+       // return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body("This endpoint is not yet implemented.");
 
     }
 
