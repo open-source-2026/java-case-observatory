@@ -7,6 +7,9 @@ import org.hibernate.internal.util.Optional;
 
 import java.util.List;
 
+/**
+ * Service interface for handling telescope-related queries.
+ */
 public interface TelescopeQueryService {
 
     List<Telescope> handle(GetAllTelescopesQuery query);
