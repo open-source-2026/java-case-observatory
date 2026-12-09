@@ -3,8 +3,8 @@ package com.platform.u20241h037.caseobservatory.observatory.application.queryser
 import com.platform.u20241h037.caseobservatory.observatory.domain.model.aggregates.Telescope;
 import com.platform.u20241h037.caseobservatory.observatory.domain.model.queries.GetAllTelescopesQuery;
 import com.platform.u20241h037.caseobservatory.observatory.domain.model.queries.GetTelescopeByIdQuery;
-import org.hibernate.internal.util.Optional;
 
+import java.util.Optional;
 import java.util.List;
 
 /**

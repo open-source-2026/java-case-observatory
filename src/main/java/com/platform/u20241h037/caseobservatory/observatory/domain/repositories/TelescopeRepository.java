@@ -3,6 +3,7 @@ package com.platform.u20241h037.caseobservatory.observatory.domain.repositories;
 import com.platform.u20241h037.caseobservatory.observatory.domain.model.aggregates.Telescope;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Repository interface for managing Telescope aggregates.
@@ -19,6 +20,6 @@ public interface TelescopeRepository {
 
     List<Telescope> findAll();
 
-    Telescope findById(Long id);
+    Optional<Telescope> findById(Long id);
 
 }

@@ -5,9 +5,12 @@ import com.platform.u20241h037.caseobservatory.observatory.domain.repositories.T
 import com.platform.u20241h037.caseobservatory.observatory.infrastructure.persistence.jpa.assemblers.TelescopePersistenceAssembler;
 import com.platform.u20241h037.caseobservatory.observatory.infrastructure.persistence.jpa.repositories.TelescopePersistenceRepository;
 import com.platform.u20241h037.caseobservatory.shared.infrastructure.events.DomainEventPublisher;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
+@Repository
 public class TelescopeRepositoryImpl implements TelescopeRepository {
 
     private final TelescopePersistenceRepository telescopePersistenceRepository;
@@ -34,9 +37,9 @@ public class TelescopeRepositoryImpl implements TelescopeRepository {
     }
 
     @Override
-    public Telescope findById(Long id) {
+    public Optional<Telescope> findById(Long id) {
 
-        return telescopePersistenceRepository.findById(id).map(TelescopePersistenceAssembler::toDomainFromPersistence).orElse(null);
+        return telescopePersistenceRepository.findById(id).map(TelescopePersistenceAssembler::toDomainFromPersistence);
 
     }
 
