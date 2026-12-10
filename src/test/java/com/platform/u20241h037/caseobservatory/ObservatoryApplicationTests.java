@@ -1,4 +1,4 @@
-package com.platform.u20241h037.observatory;
+package com.platform.u20241h037.caseobservatory;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
